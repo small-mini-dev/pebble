@@ -1,0 +1,27 @@
+{
+  "name": "pebble",
+  "version": "1.0.0",
+  "description": "A small code editor for watching a coding agent work: live lines, removed lines, steps, commit and push",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "small-mini-dev",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/small-mini-dev/pebble.git"
+  },
+  "keywords": [
+    "code-editor",
+    "electron",
+    "claude-code",
+    "codex",
+    "ai-agent",
+    "git"
+  ]
+}

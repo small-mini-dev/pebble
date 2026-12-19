@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <title>Pebble</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="i-new" viewBox="0 0 20 20"><rect x="8.5" y="3" width="3" height="14" rx="1.5"/><rect x="3" y="8.5" width="14" height="3" rx="1.5"/></symbol>
+    <symbol id="i-open" viewBox="0 0 20 20"><path d="M2.5 6.2A2.7 2.7 0 0 1 5.2 3.5h2.6c.7 0 1.3.3 1.8.8l.9.9h4.3a2.7 2.7 0 0 1 2.7 2.7v6.9a2.7 2.7 0 0 1-2.7 2.7H5.2a2.7 2.7 0 0 1-2.7-2.7z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 3h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm1.5 3.2a1 1 0 0 0-1 1v1.1a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V7.2a1 1 0 0 0-1-1zM10 11.4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8z"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2.5c4.4 0 7.5 2.9 7.5 7.1 0 4.5-3.3 7.9-7.5 7.9s-7.5-3.4-7.5-7.9c0-4.2 3.1-7.1 7.5-7.1zM7.3 8.6a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5.4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 20 20"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="15" r="2.6"/><circle cx="14.5" cy="6.5" r="2.6"/><rect x="4.7" y="5" width="2.6" height="10" rx="1.3"/><path d="M13.2 6.5h2.6v.6a5 5 0 0 1-5 5H8.3a1.3 1.3 0 0 1 0-2.6h2.5a2.4 2.4 0 0 0 2.4-2.4z"/></symbol>
+    <symbol id="i-console" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 3h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm-.5 9.5v1.3c0 .4.3.7.7.7h7.6c.4 0 .7-.3.7-.7v-1.3z"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zm0 2.2v10.6a5.3 5.3 0 0 0 0-10.6z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 20 20"><path d="M6.5 4.4c0-1 1.1-1.6 2-1.1l7.3 4.6c.8.5.8 1.7 0 2.2l-7.3 4.6c-.9.5-2-.1-2-1.1z" transform="translate(-.5 1)"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 20 20"><rect x="5" y="5" width="10" height="10" rx="2.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><rect x="8.6" y="3.5" width="2.8" height="13" rx="1.4" transform="rotate(45 10 10)"/><rect x="8.6" y="3.5" width="2.8" height="13" rx="1.4" transform="rotate(-45 10 10)"/></symbol>
+    <symbol id="i-send" viewBox="0 0 20 20"><path d="M10 3.2c.4 0 .8.2 1.1.5l4.6 4.8a1.4 1.4 0 0 1-2 2l-2.3-2.4v7.4a1.4 1.4 0 0 1-2.8 0V8.1L6.3 10.5a1.4 1.4 0 0 1-2-2l4.6-4.8c.3-.3.7-.5 1.1-.5z"/></symbol>
+    <symbol id="i-clear" viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="2.6" rx="1.3"/><rect x="3" y="9" width="9" height="2.6" rx="1.3"/><rect x="3" y="13" width="5" height="2.6" rx="1.3"/></symbol>
+  </svg>
+
+  <div class="app">
+    <nav class="rail" aria-label="Actions">
+      <button class="rail-btn" id="btn-new" aria-label="New file (Ctrl+N)" title="New file  Ctrl+N"><svg aria-hidden="true"><use href="#i-new"/></svg></button>
+      <button class="rail-btn" id="btn-open" aria-label="Open file (Ctrl+O)" title="Open file  Ctrl+O"><svg aria-hidden="true"><use href="#i-open"/></svg></button>
+      <button class="rail-btn" id="btn-save" aria-label="Save (Ctrl+S)" title="Save  Ctrl+S"><svg aria-hidden="true"><use href="#i-save"/></svg></button>
+      <span class="rail-rule" aria-hidden="true"></span>
+      <button class="rail-btn" id="btn-agent" aria-label="Agent (Ctrl+Shift+I)" title="Agent  Ctrl+Shift+I" aria-pressed="false"><svg aria-hidden="true"><use href="#i-agent"/></svg></button>
+      <button class="rail-btn" id="btn-git" aria-label="Changes (Ctrl+Shift+G)" title="Changes  Ctrl+Shift+G" aria-pressed="false"><svg aria-hidden="true"><use href="#i-branch"/></svg></button>
+      <button class="rail-btn" id="btn-console" aria-label="Output (Ctrl+J)" title="Output  Ctrl+J" aria-pressed="false"><svg aria-hidden="true"><use href="#i-console"/></svg></button>
+      <span class="rail-gap"></span>
+      <button class="rail-btn" id="btn-theme" aria-label="Switch theme" title="Theme"><svg aria-hidden="true"><use href="#i-theme"/></svg></button>
+    </nav>
+
+    <header class="top">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Open files"></div>
+      <button class="run" id="btn-run" aria-label="Run (Ctrl+Enter)" title="Run  Ctrl+Enter">
+        <svg aria-hidden="true"><use href="#i-play"/></svg><span>Run</span>
+      </button>
+    </header>
+
+    <main class="sheet" id="sheet">
+      <h1 class="sr-only">Pebble editor</h1>
+
+      <section class="empty" id="empty" aria-label="No open files">
+        <button class="pebble-btn" id="empty-new"><svg aria-hidden="true"><use href="#i-new"/></svg>New file<kbd>Ctrl N</kbd></button>
+        <button class="pebble-btn" id="empty-open"><svg aria-hidden="true"><use href="#i-open"/></svg>Open file<kbd>Ctrl O</kbd></button>
+        <button class="pebble-btn do-folder"><svg aria-hidden="true"><use href="#i-open"/></svg>Open folder<kbd>Ctrl Shift O</kbd></button>
+      </section>
+
+      <div class="loading" id="loading" hidden><span class="spinner" aria-hidden="true"></span>Opening</div>
+
+      <div class="editor" id="editor" hidden>
+        <div class="gutter">
+          <div class="gutter-inner">
+            <div id="gutter" aria-hidden="true"></div>
+            <div class="gmarks" id="gmarks"></div>
+          </div>
+        </div>
+        <div class="code">
+          <div class="code-view" aria-hidden="true">
+            <div class="line-band" id="band"></div>
+            <div class="layer" id="layer">
+              <div class="marks" id="marks"></div>
+              <pre class="hl" id="hl"></pre>
+            </div>
+          </div>
+          <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Code"></textarea>
+          <div class="pop" id="pop" role="dialog" aria-label="Removed lines" hidden>
+            <pre></pre>
+            <div class="pop-actions">
+              <button class="pebble-btn small" id="pop-restore">Restore</button>
+              <button class="icon-btn" id="pop-close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="output" id="output" aria-label="Output" hidden>
+        <div class="output-head">
+          <span class="output-title">Output</span>
+          <span class="output-state" id="out-state" aria-live="polite"></span>
+          <button class="icon-btn" id="out-clear" aria-label="Clear output" title="Clear"><svg aria-hidden="true"><use href="#i-clear"/></svg></button>
+          <button class="icon-btn" id="out-close" aria-label="Hide output" title="Hide  Ctrl+J"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <pre class="output-body" id="out-body" tabindex="0"></pre>
+      </section>
+    </main>
+
+    <aside class="side" id="side" hidden>
+      <section class="pane" id="pane-agent" aria-label="Agent">
+        <div class="pane-head">
+          <span class="pane-title" id="agent-name">Agent</span>
+          <span class="pane-state" id="agent-state" aria-live="polite"></span>
+        </div>
+        <div class="pane-empty" id="agent-empty">
+          <div class="need-folder">
+            <button class="pebble-btn do-folder"><svg aria-hidden="true"><use href="#i-open"/></svg>Open folder</button>
+          </div>
+          <div class="waiting" hidden>
+            <p>Waiting for an agent.</p>
+            <p class="hint">Claude Code and Codex logs are read for this folder. Any other agent shows up through the files it changes.</p>
+          </div>
+        </div>
+        <ol class="log" id="log" hidden></ol>
+        <div class="scrub" id="scrub-box" hidden>
+          <input type="range" id="scrub" min="0" max="1" value="1" step="1" aria-label="Replay steps">
+        </div>
+        <form class="ask" id="ask" hidden>
+          <div class="ask-head">
+            <label for="prompt">Ask</label>
+            <select id="ask-agent" aria-label="Agent"></select>
+          </div>
+          <div class="ask-box">
+            <textarea id="prompt" rows="2" spellcheck="false"></textarea>
+            <button class="ask-send" id="ask-send" type="submit" aria-label="Send (Ctrl+Enter)" title="Send  Ctrl+Enter"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="pane" id="pane-git" aria-label="Changes" hidden>
+        <div class="pane-head">
+          <span class="pane-title" id="git-head">Changes</span>
+          <span class="pane-state" id="git-state"></span>
+        </div>
+        <div class="pane-empty" id="git-empty">
+          <div class="need-folder"><button class="pebble-btn do-folder"><svg aria-hidden="true"><use href="#i-open"/></svg>Open folder</button></div>
+          <p class="no-repo" hidden>This folder is not a git repository.</p>
+        </div>
+        <ul class="files" id="files" hidden></ul>
+        <form class="commit" id="commit" hidden>
+          <label for="msg">Message</label>
+          <textarea id="msg" rows="3"></textarea>
+          <button class="pebble-btn wide" id="push" type="submit">Commit and push</button>
+        </form>
+      </section>
+    </aside>
+
+    <footer class="status" id="status">
+      <button class="st-err" id="st-err" hidden></button>
+      <span id="st-diff"></span>
+      <span id="st-pos"></span>
+      <span id="st-lang"></span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="stub.js"></script>
+  <script src="highlight.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
